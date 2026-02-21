@@ -1,0 +1,129 @@
+# Troubleshooting
+
+## Authentication Issues
+
+### "Cannot connect to Bosch servers"
+
+**Cause:** The authorization code is invalid, expired, or the Bosch API is unreachable.
+
+**Solutions:**
+- Generate a fresh authorization code -- codes are single-use and expire quickly
+- Use a private/incognito browser window to avoid session conflicts
+- Verify you copied only the `code` value (not the full URL or other parameters)
+- The code should end in `-1`
+- Check your internet connection
+
+### Re-authentication Required
+
+**Cause:** Access and refresh tokens have both expired.
+
+**Solutions:**
+- Click the re-authentication notification in Home Assistant
+- Follow the browser authentication flow again to obtain a new code
+- If re-authentication repeatedly fails, delete and re-add the integration
+
+### "No devices found"
+
+**Cause:** The account has no devices registered, or the API returned an empty device list.
+
+**Solutions:**
+- Verify devices are visible in the Bosch HomeCom Easy mobile app
+- Try again -- the API may have had a temporary issue
+- Ensure your SingleKey ID account is the same one linked to your devices
+
+## Entity Issues
+
+### Entities Show "Unknown" or "Unavailable"
+
+**Cause:** The device is offline, the API returned incomplete data, or a field is `None`.
+
+**Solutions:**
+- Check that your Bosch device is powered on and connected to the internet
+- Check the HomeCom Easy app to verify the device is online
+- Wait for the next polling cycle (default 60 seconds)
+- Check Home Assistant logs for API errors
+
+### Missing Entities
+
+**Cause:** Some entities are only created if the device reports the corresponding capability.
+
+**Details:**
+- **Plasmacluster switch** -- Only created if `airPurificationMode` exists in `advanced_functions`
+- **Airflow selects** -- Only created if `airFlowHorizontal`/`airFlowVertical` exist in `stardard_functions`
+- **Program select** -- Only created if `activeProgram` exists in `switch_programs`
+- **DHW/HC selects** -- Only created if the corresponding data field is non-null
+- **Fan entities** -- Only created if ventilation zones are present
+- **Heat source sensors** -- Only created if heat source data is present
+
+### Entities Not Updating
+
+**Solutions:**
+- Check the polling interval in integration options
+- Verify the integration is not in a re-authentication state
+- Check Home Assistant logs for `UpdateFailed` errors
+- Try reloading the integration from **Settings** > **Devices & Services**
+
+## API Errors
+
+### "504" Timeout on Firmware Request
+
+**Behavior:** The integration logs a warning and sets firmware to "unknown". This is non-fatal -- the integration continues to work.
+
+**Cause:** The Bosch API timed out when fetching firmware info for a specific device.
+
+### `ApiError` / `UpdateFailed`
+
+**Cause:** The Bosch cloud API returned an error during a data update.
+
+**Solutions:**
+- This is usually transient -- the coordinator will retry on the next polling cycle
+- If persistent, check the Bosch HomeCom Easy app for device issues
+- Check Home Assistant logs for the specific error message
+
+### `InvalidSensorDataError`
+
+**Cause:** The API returned malformed or unexpected sensor data.
+
+**Solutions:**
+- Usually transient -- will resolve on the next successful poll
+- If persistent, file a [GitHub issue](https://github.com/serbanb11/bosch-homecom-hass/issues) with your device type and the error details
+
+## Logging
+
+Enable debug logging to get detailed information:
+
+### Via configuration.yaml
+
+```yaml
+logger:
+  default: warning
+  logs:
+    custom_components.bosch_homecom: debug
+    homecom_alt: debug
+```
+
+### Via Developer Tools
+
+1. **Developer Tools** > **Services**
+2. Call `logger.set_level` with:
+   ```yaml
+   service: logger.set_level
+   data:
+     custom_components.bosch_homecom: debug
+     homecom_alt: debug
+   ```
+
+Debug logs will show:
+- Token refresh details (old/new tokens)
+- API request/response data
+- Coordinator update cycles
+- Entity state changes
+
+## Common Log Messages
+
+| Message | Meaning |
+|---------|---------|
+| `Firmware request for X timed out (504)` | Non-fatal timeout, firmware set to "unknown" |
+| `Coordinator not found for entity X` | Service call targeted an entity whose coordinator doesn't exist |
+| `No valid credentials provided` | Config entry is missing token or refresh token |
+| `Device_Id: X, old_refresh_token: Y, new_refresh_token: Z` | Token was refreshed (debug level) |
