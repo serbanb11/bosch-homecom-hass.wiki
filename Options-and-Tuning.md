@@ -12,11 +12,11 @@ The integration polls the Bosch cloud API at a configurable interval.
 
 1. **Settings** > **Devices & Services**
 2. Find **Bosch HomeCom**
-3. Click **Configure**
+3. Click **Configure** > **General settings**
 4. Adjust the **Update interval** value
 5. Click **Submit**
 
-The change takes effect immediately for all coordinators without requiring a restart.
+Saving reloads the integration, so the change applies to all devices without a restart.
 
 ### Recommended Values
 
@@ -52,3 +52,7 @@ This prevents race conditions when sending multiple commands to the same device.
 - Only the first coordinator (the "auth provider") handles token refresh
 - If a token refresh fails, the integration triggers re-authentication
 - Updated tokens are persisted to the config entry immediately
+
+## Local Network Access (K 40 RF)
+
+**Configure** > **Local network access (K 40 RF)** sets up optional read-only LAN access for a K30/K40 gateway. See [[K30 K40 Devices]] for the setup steps, the sensors it adds and its limitations.

@@ -21,7 +21,7 @@ After initial setup, you can adjust runtime options:
 
 1. Navigate to **Settings** > **Devices & Services**
 2. Find the **Bosch HomeCom** integration
-3. Click **Configure**
+3. Click **Configure** and pick **General settings** or **Local network access (K 40 RF)**
 
 ### Available Options
 
@@ -30,6 +30,10 @@ After initial setup, you can adjust runtime options:
 | Update interval (seconds) | How often the integration polls the Bosch cloud API | 15 - 3600 | 60 |
 
 Setting a lower interval gives faster updates but increases API load. Setting it too low may cause rate limiting.
+
+### Local Network Access (K 40 RF)
+
+Optional, read-only LAN access for a K30/K40 gateway on firmware 15.00.01 or newer. It needs the gateway address, the Login and Pass from its label, and a button press on the gateway. See [[K30 K40 Devices]].
 
 ## Reconfiguration
 

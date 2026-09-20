@@ -21,6 +21,8 @@ Sensitive fields are automatically redacted:
 - `password` -- redacted
 - `code` -- redacted
 - `token` -- redacted
+- `refresh` -- redacted
+- `local_token` and `local_host` (K 40 RF local access) -- redacted. The local token never expires, so this matters
 
 Non-sensitive fields (like `devices` selections) are included.
 

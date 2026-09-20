@@ -40,7 +40,7 @@ Only created if the device reports the corresponding capability in `stardard_fun
 | `BoschComSelectDhwOperationMode` | `dhw_operation_mode` | Per DHW circuit | DHW operation mode |
 | `BoschComSelectDhwCurrentTemp` | `dhw_current_temp` | Per DHW circuit | DHW temperature level |
 | `BoschComSelectHcOperationMode` | `hc_operation_mode` | Per heating circuit | HC operation mode (off/manual/auto) |
-| `BoschComSelectHcSuwiMode` | `hc_suwi_mode` | Per heating circuit | Summer/winter mode |
+| `BoschComSelectHcSuwiMode` | `hc_suwi_mode` | Per heating circuit | Summer/winter setting; reads and writes `suWiSwitchMode`, falling back to `currentSuWiMode` |
 | `BoschComSelectHcHeatcoolMode` | `hc_heatcool_mode` | Per heating circuit | Heat/cool mode |
 | `BoschComSelectAwayMode` | `away_mode` | Per device | Away mode on/off |
 | `BoschComSelectHolidayMode` | `holiday_mode` | Per device | Holiday mode program |
@@ -65,6 +65,9 @@ Each select entity is only created if the corresponding data field is non-null i
 | `BoschComSensorHc` | Per heating circuit | Current mode | currentSuWiMode, heatCoolMode, roomTemp, actualHumidity, manualRoomSetpoint, currentRoomSetpoint |
 | `BoschComSensorHs` | Per heat source | Type | numberOfStarts (ch/dhw/total), temperatures, modulation, output, eheater, compressor, consumption totals |
 | `BoschComSensorVentilation` | Per ventilation zone | Fan level | Operation mode |
+| `BoschComSensorSolarCircuit` | Per solar circuit and reading (K30, K40) | Collector / tank / tank bottom / max cylinder temperature, solar yield (kWh) | -- |
+| `BoschComLocalSensor` | Per gateway with local access (K30, K40) | Local-only readings, see [[K30 K40 Devices]] | -- |
+| `BoschComLocalSourceSensor` | Per gateway with local access | `both` / `local` / `cloud` | -- |
 | Outdoor temperature | Per device | Temperature | -- |
 | `BoschComDerivedDeltaTSensor` | Per heat source | Delta T | Derived from supply - return temperature |
 

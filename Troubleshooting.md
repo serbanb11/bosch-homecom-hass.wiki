@@ -43,6 +43,18 @@
 - Wait for the next polling cycle (default 60 seconds)
 - Check Home Assistant logs for API errors
 
+### One Device Is Offline
+
+Since v1.4.5 a device that does not answer at startup is skipped with a warning and the others are set up normally. The skipped device keeps being polled and the integration reloads itself once it answers, which creates its entities. Before that, one unreachable unit (for example a RAC answering every endpoint with `406`) stopped the whole entry from loading ([#180](https://github.com/serbanb11/bosch-homecom-hass/issues/180)).
+
+### A Select Reverts After Changing It
+
+A write the Bosch gateway refuses now raises an error in Home Assistant instead of silently reverting on the next poll (`homecom_alt` 1.7.3+). For the heating circuit summer/winter select specifically, see [[K30 K40 Devices]].
+
+### Entities Briefly Keep an Old Value
+
+K30/K40 and ICOM hold a field the cloud stopped delivering at its last known value for 15 minutes before showing it as unknown. See [[K30 K40 Devices]].
+
 ### Missing Entities
 
 **Cause:** Some entities are only created if the device reports the corresponding capability.
@@ -54,6 +66,8 @@
 - **DHW/HC selects** -- Only created if the corresponding data field is non-null
 - **Fan entities** -- Only created if ventilation zones are present
 - **Heat source sensors** -- Only created if heat source data is present
+- **Solar thermal sensors** -- Only created if the system has a solar circuit, and only for the readings the device serves
+- **Local-only sensors** -- Only created for a K30/K40 gateway with local network access configured
 
 ### Entities Not Updating
 
@@ -62,6 +76,16 @@
 - Verify the integration is not in a re-authentication state
 - Check Home Assistant logs for `UpdateFailed` errors
 - Try reloading the integration from **Settings** > **Devices & Services**
+
+## Local Network Access (K 40 RF)
+
+| Symptom | Cause |
+|---------|-------|
+| "Cannot reach the gateway" on the first setup | The read port `9443` does not listen until a first token exists, and the gateway drops traffic to closed ports, so it looks like a firewall problem. Token requests go to `9442` |
+| "Needs proof you are next to it" | Press WLAN + Wireless together for one second and submit within five minutes |
+| "Cannot store another token" | The gateway's token store is full. Revoke an unused token (see the [Bosch API docs](https://github.com/bosch-home-comfort/api-docs)) |
+| Local sensors unavailable, everything else fine | The gateway stopped answering on the LAN (address changed, firmware below 15.00.01). Check the **Data source** sensor: `cloud` means only the cloud delivered |
+| Nothing changed after saving local access | Fixed in v1.5.0, which reloads the integration on save |
 
 ## API Errors
 

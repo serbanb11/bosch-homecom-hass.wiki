@@ -4,8 +4,8 @@ A Home Assistant custom component for controlling Bosch HomeCom Easy-connected a
 
 This integration communicates with Bosch appliances through the HomeCom Easy cloud API using SingleKey ID authentication. It supports air conditioning units, boilers, heat pumps, thermostats, and water heaters.
 
-**Current version:** 1.3.22
-**IoT class:** Cloud Polling
+**Current version:** see the [latest release](https://github.com/serbanb11/bosch-homecom-hass/releases/latest)
+**IoT class:** Cloud Polling, with optional read-only local network access for K 40 RF gateways (see [[K30 K40 Devices]])
 **HACS:** Supported via custom repository
 
 ---
@@ -51,8 +51,10 @@ This integration communicates with Bosch appliances through the HomeCom Easy clo
 | ICOM | Bosch Heat Pump | IVT Aero Series |
 | RRC2 | Bosch Thermostat | RRC2 |
 | WDDW2 | Bosch Water Heater | Hydronext 5700s (WiFi module 7736505449) |
+| Commodule | Bosch Wallbox | Wallbox 7000i |
+| bacon_rac | Matter-commissioned AC | Climate 3000i/5000i/6000i/7000i, including Midea-based units |
 
-> **Note:** Bosch Climate Class 3000i and 7000i models based on Midea are **not** supported.
+> **Note:** Midea-based ACs commissioned over Matter are supported as `bacon_rac` devices. Air purifiers are not supported.
 
 ## Quick Links
 

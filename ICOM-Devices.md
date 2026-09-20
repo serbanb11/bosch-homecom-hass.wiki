@@ -12,7 +12,7 @@ ICOM devices create the same entity set as K30/K40:
 
 - **Climate** -- One per heating circuit
 - **Water heater** -- DHW control
-- **Select** -- DHW mode, HC mode, summer/winter, heat/cool, away mode, holiday mode
+- **Select** -- DHW mode, HC mode, summer/winter (writes `suWiSwitchMode`, see [[K30 K40 Devices]]), heat/cool, away mode, holiday mode
 - **Sensor** -- Notifications, DHW circuits, heating circuits, heat source, ventilation, outdoor temperature
 - **Fan** -- Ventilation zones (if present)
 
