@@ -23,6 +23,8 @@ This integration communicates with Bosch appliances through the HomeCom Easy clo
 - [[ICOM Devices]] - Bosch heat pumps (IVT Aero Series)
 - [[RRC2 Devices]] - Bosch thermostats
 - [[WDDW2 Devices]] - Bosch water heaters (Hydronext)
+- [[Commodule Devices]] - Bosch Wallbox EV chargers
+- [[Bacon RAC Devices]] - Matter-commissioned air conditioners, including Midea-based units
 
 ### Reference
 - [[Entities Reference]] - Complete list of all entities by device type

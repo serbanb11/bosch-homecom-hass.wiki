@@ -86,3 +86,5 @@ The integration maps between Home Assistant HVAC modes and the Bosch API:
 - **Boost** activates `fullPowerMode`
 - **Eco** activates `ecoMode`
 - Setting preset to **None** turns off both Boost and Eco
+
+> **Matter-commissioned ACs** (serials like `86DM-…`, including Midea-based units) are a different device type with their own entities, see [[Bacon RAC Devices]].

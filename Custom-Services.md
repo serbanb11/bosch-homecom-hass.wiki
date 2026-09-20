@@ -114,3 +114,45 @@ This service returns a response object (uses `SupportsResponse.ONLY`). Call it f
 | `/heatSources` | Heat source data |
 
 > **Tip:** Use this service to explore what data your device exposes, which can help when requesting new features or debugging issues.
+
+---
+
+## `bosch_homecom.get_recordings_service`
+
+Fetches `/recordings/*` endpoints (daily energy and recording data such as the emon totals or ventilation heat recovery). These are only served through the bulk endpoint, so `get_custom_path_service` returns nothing for them.
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `device_id` | Yes | The device id to fetch data from |
+| `paths` | Yes | List of `/recordings/...` paths, each optionally with `?interval=YYYY-MM-DD`. Up to 30 per call, chunked automatically |
+
+```yaml
+service: bosch_homecom.get_recordings_service
+data:
+  device_id: "100000000"
+  paths:
+    - /recordings/heatSources/emon/total/outputProduced?interval=2026-07-06
+```
+
+---
+
+## `bosch_homecom.get_shadow_service`
+
+Returns the raw MQTT device shadow (`reported` / `desired`) of a Matter-commissioned AC. See [[Bacon RAC Devices]]. These devices are not REST devices, so `get_custom_path_service` cannot reach them.
+
+| Parameter | Required | Description |
+|-----------|----------|-------------|
+| `device_id` | Yes | The `bacon_rac` device id (serial), e.g. `86DM-673-614317-000000` |
+
+---
+
+## `bosch_homecom.capture_raw_service`
+
+Records everything Matter-commissioned ACs publish over a fixed window and returns it. Unlike `get_shadow_service` it waits rather than fetches: the channel that carries the room temperature is push-only and cannot be polled.
+
+| Parameter | Required | Default | Description |
+|-----------|----------|---------|-------------|
+| `device_id` | No | all devices | Limit the capture to one device id (serial) |
+| `seconds` | No | 120 | How long to listen, 5 to 2100. Devices publish about every 30 minutes, so use 2100 to be sure a sensor reading is included |
+
+All three return a response object: call them from **Developer Tools** > **Services** with **Return response** enabled.
