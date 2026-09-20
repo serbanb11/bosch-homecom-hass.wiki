@@ -82,6 +82,16 @@ Since v1.5.0 a K30/K40 gateway on firmware **15.00.01 or newer** can also be rea
 
 It is optional, configured per gateway, and **read-only**: the Local API has no write support, no `operationMode` resource and no per-level DHW setpoints, so it supplements the cloud and never replaces it. OAuth, device discovery and every control still use the cloud.
 
+### Supported products
+
+As listed by Bosch in the [Local API documentation](https://github.com/bosch-home-comfort/api-docs/blob/main/docs/README.md):
+
+| Product | Brand-specific names | What you can do |
+|---------|----------------------|-----------------|
+| K 40 RF / MX400 | Bosch Connect-Key K 40 RF, Buderus MX400, and K 40 RF for IVT, Vulcano, and Worcester | Read data from your connected heating system over your local network. |
+
+The integration offers local access for every gateway it lists as `k40` or `k30`. It has been verified on a Bosch Connect-Key K 40 RF on firmware 15.00.01; the other brands use the same gateway but have not been tested here, so reports are welcome.
+
 ### Setup
 
 1. **Settings** > **Devices & Services** > **Bosch HomeCom** > **Configure** > **Local network access (K 40 RF)**
@@ -123,7 +133,7 @@ While the cloud update fails but the gateway answers locally, the appliance is d
 ### Limitations
 
 - Only `hs1`, `dhw1` and `hc1` are read; multi-circuit and cascade systems are not enumerated
-- Verified on a K 40 RF with firmware 15.00.01; K30 is untested
+- Verified on a Bosch Connect-Key K 40 RF with firmware 15.00.01; the Buderus MX400 and the IVT, Vulcano and Worcester variants, and gateways listed as `k30`, are untested
 - The gateway certificate cannot be verified by hostname, so the connection is encrypted but the gateway's identity is not checked. Use it on a trusted network
 - The token never expires. It is redacted from diagnostics
 - A resource the gateway answers `404` for is tried again after an hour (`homecom_alt` 1.8.1+)
