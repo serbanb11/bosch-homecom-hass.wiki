@@ -55,4 +55,4 @@ This prevents race conditions when sending multiple commands to the same device.
 
 ## Local Network Access (K 40 RF)
 
-**Configure** > **Local network access (K 40 RF)** sets up optional read-only LAN access for a K30/K40 gateway. See [[K30 K40 Devices]] for the setup steps, the sensors it adds and its limitations.
+**Configure** > **Local network access (K 40 RF)** sets up optional read-only LAN access for a K 40 RF gateway (not the K 30 RF). See [[K30 K40 Devices]] for the setup steps, the sensors it adds and its limitations.

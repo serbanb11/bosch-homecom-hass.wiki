@@ -33,7 +33,7 @@ Setting a lower interval gives faster updates but increases API load. Setting it
 
 ### Local Network Access (K 40 RF)
 
-Optional, read-only LAN access for a K30/K40 gateway on firmware 15.00.01 or newer. It needs the gateway address, the Login and Pass from its label, and a button press on the gateway. See [[K30 K40 Devices]].
+Optional, read-only LAN access for a K 40 RF gateway on firmware 15.00.01 or newer (not the K 30 RF, which has no Local API). It needs the gateway address, the Login and Pass from its label, and a button press on the gateway. See [[K30 K40 Devices]].
 
 ## Reconfiguration
 

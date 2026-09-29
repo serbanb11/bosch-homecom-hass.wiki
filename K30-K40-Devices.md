@@ -78,7 +78,7 @@ The select reads and writes `suWiSwitchMode`, the summer/winter **setting**. `cu
 
 ## Local Network Access (K 40 RF)
 
-Since v1.5.0 a K30/K40 gateway on firmware **15.00.01 or newer** can also be read over the LAN, using the [Local API published by Bosch](https://github.com/bosch-home-comfort/api-docs). Thanks to [SchnitzelKopf](https://github.com/SchnitzelKopf) for implementing and testing it against real hardware.
+Since v1.5.0 a K 40 RF gateway on firmware **15.00.01 or newer** can also be read over the LAN, using the [Local API published by Bosch](https://github.com/bosch-home-comfort/api-docs). Thanks to [SchnitzelKopf](https://github.com/SchnitzelKopf) for implementing and testing it against real hardware.
 
 It is optional, configured per gateway, and **read-only**: the Local API has no write support, no `operationMode` resource and no per-level DHW setpoints, so it supplements the cloud and never replaces it. OAuth, device discovery and every control still use the cloud.
 
@@ -90,7 +90,9 @@ As listed by Bosch in the [Local API documentation](https://github.com/bosch-hom
 |---------|----------------------|-----------------|
 | K 40 RF / MX400 | Bosch Connect-Key K 40 RF, Buderus MX400, and K 40 RF for IVT, Vulcano, and Worcester | Read data from your connected heating system over your local network. |
 
-The integration offers local access for every gateway it lists as `k40` or `k30`. It has been verified on a Bosch Connect-Key K 40 RF on firmware 15.00.01; the other brands use the same gateway but have not been tested here, so reports are welcome.
+The integration offers local access for gateways it lists as `k40`. It has been verified on a Bosch Connect-Key K 40 RF on firmware 15.00.01; the other brands use the same gateway but have not been tested here, so reports are welcome.
+
+> **Not for the K 30 RF.** The K 30 has no Local API: it has a single button, no blue LED, and Bosch's *Local API access* document (6721127216) lists only the K 40 RF and MX400 as applicable variants. A token request from a K 30 fails with "gateway not reachable" ([#186](https://github.com/serbanb11/bosch-homecom-hass/issues/186)), so the options step does not offer K 30 gateways.
 
 ### Setup
 
@@ -133,7 +135,7 @@ While the cloud update fails but the gateway answers locally, the appliance is d
 ### Limitations
 
 - Only `hs1`, `dhw1` and `hc1` are read; multi-circuit and cascade systems are not enumerated
-- Verified on a Bosch Connect-Key K 40 RF with firmware 15.00.01; the Buderus MX400 and the IVT, Vulcano and Worcester variants, and gateways listed as `k30`, are untested
+- Verified on a Bosch Connect-Key K 40 RF with firmware 15.00.01; the Buderus MX400 and the IVT, Vulcano and Worcester variants are untested
 - The gateway certificate cannot be verified by hostname, so the connection is encrypted but the gateway's identity is not checked. Use it on a trusted network
 - The token never expires. It is redacted from diagnostics
 - A resource the gateway answers `404` for is tried again after an hour (`homecom_alt` 1.8.1+)

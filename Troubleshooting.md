@@ -67,7 +67,7 @@ K30/K40 and ICOM hold a field the cloud stopped delivering at its last known val
 - **Fan entities** -- Only created if ventilation zones are present
 - **Heat source sensors** -- Only created if heat source data is present
 - **Solar thermal sensors** -- Only created if the system has a solar circuit, and only for the readings the device serves
-- **Local-only sensors** -- Only created for a K30/K40 gateway with local network access configured
+- **Local-only sensors** -- Only created for a K 40 RF gateway with local network access configured (the K 30 RF has no Local API)
 
 ### Entities Not Updating
 
